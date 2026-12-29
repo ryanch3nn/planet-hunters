@@ -2,13 +2,13 @@
 
 **How can a model score 99.12% accuracy and miss every candidate?** In my Inspirit AI project, only five of 570 stellar light curves carried a positive label. The k-nearest neighbours (KNN) baseline classified every curve as negative. A convolutional neural network (CNN) flagged six curves, including four of the five positives.
 
-![KNN detected zero of five positives. CNN detected four of five with two false alarms.](detections.svg?v=2)
+![KNN detected zero of five positives. CNN detected four of five with two false alarms.](https://raw.githubusercontent.com/ryanch3nn/planet-hunters/d76dd04174e41e6b87b92397b7a205720867bfc7/detections.svg)
 
 ## Confusion matrices
 
 Rows show the dataset labels. Columns show the predictions. The bottom row answers the question that motivated this comparison — how many labelled candidates did each model find?
 
-![KNN counts by row are 565, 0 and 5, 0. CNN counts by row are 563, 2 and 1, 4.](matrices.svg?v=2)
+![KNN counts by row are 565, 0 and 5, 0. CNN counts by row are 563, 2 and 1, 4.](https://raw.githubusercontent.com/ryanch3nn/planet-hunters/d76dd04174e41e6b87b92397b7a205720867bfc7/matrices.svg)
 
 | Model | Accuracy | Recall | Precision | F1 |
 | --- | ---: | ---: | ---: | ---: |
@@ -23,7 +23,7 @@ KNN made no positive predictions, so its precision has a zero denominator. For t
 
 The CNN trained for 20 epochs with a batch size of 64 on training data balanced using SMOTE. The lowest recorded validation loss was 0.0519 at epoch 4. Training loss continued to fall overall, while validation loss ended at 0.0595. That gap is a reason to test early stopping on a separate validation set.
 
-![Log-scale loss plot. Training loss fell from 0.3936 to 0.0028. Validation loss fell from 0.0966 to 0.0595.](loss.svg?v=2)
+![Log-scale loss plot. Training loss fell from 0.3936 to 0.0028. Validation loss fell from 0.0966 to 0.0595.](https://raw.githubusercontent.com/ryanch3nn/planet-hunters/d76dd04174e41e6b87b92397b7a205720867bfc7/loss.svg)
 
 [figures.py](figures.py) redraws all three charts from the saved counts and epoch logs. The original course notebooks, weights and dataset are excluded. The figures use the notebook evaluation split, separate from the Streamlit demo that resampled test examples.
 
