@@ -1,29 +1,49 @@
-# Planet Hunters | Exoplanet candidate evaluation
+# Planet Hunters · Exoplanet detection
 
-I explored exoplanet classification with Inspirit AI. A nearest-neighbours baseline reported over 99% accuracy. With rare positive examples, I wanted to know how many candidates the classifier actually found. I explored CNN predictions and confusion matrices in a Streamlit notebook.
+**How can a model score 99.12% accuracy and miss every candidate?** In my Inspirit AI project, only five of 570 stellar light curves carried a positive label. The k-nearest neighbours (KNN) baseline classified every curve as negative. A convolutional neural network (CNN) flagged six curves, including four of the five positives.
 
-This repository adds an independent scoring tool for that question. The original class notebook, model weights and dataset are excluded. The example below uses **synthetic predictions**. No held-out model result is claimed.
+![KNN detected zero of five positives. CNN detected four of five with two false alarms.](detections.svg)
 
-## Try it locally
+## Confusion matrices
 
-Python 3.10+ with the standard library is enough.
+Rows show the dataset labels. Columns show the predictions. The bottom row answers the question that motivated this comparison — how many labelled candidates did each model find?
+
+![KNN counts by row are 565, 0 and 5, 0. CNN counts by row are 563, 2 and 1, 4.](matrices.svg)
+
+| Model | Accuracy | Recall | Precision | F1 |
+| --- | ---: | ---: | ---: | ---: |
+| KNN | 99.12% | 0% | Undefined | 0% |
+| CNN | 99.47% | 80% | 66.67% | 72.73% |
+
+KNN made no positive predictions, so its precision has a zero denominator. For the CNN, a reviewer would inspect six flagged light curves to recover four labelled positives. One candidate would still be missed. A flag calls for follow-up and does not confirm a planet.
+
+**Limits of the comparison.** These counts come from the saved KNN and CNN notebook outputs. The CNN used the same 570 examples for validation during training, so these are exploratory results. With just five positives, a single detection changes recall by 20 percentage points.
+
+## What happened during training?
+
+The CNN trained for 20 epochs with a batch size of 64 on training data balanced using SMOTE. The lowest recorded validation loss was 0.0519 at epoch 4. Training loss continued to fall overall, while validation loss ended at 0.0595. That gap is a reason to test early stopping on a separate validation set.
+
+![Log-scale loss plot. Training loss fell from 0.3936 to 0.0028. Validation loss fell from 0.0966 to 0.0595.](loss.svg)
+
+[figures.py](figures.py) redraws all three charts from the saved counts and epoch logs. The original course notebooks, weights and dataset are excluded. The figures use the notebook evaluation split, separate from the Streamlit demo that resampled test examples.
+
+## Run the scoring tool
+
+Use Python 3.10+ with the standard library.
 
 ```sh
 python -m unittest -v
 python evaluate.py example.csv
+python figures.py
 ```
 
-The six example rows contain two true positives, one false negative, one false positive and two true negatives at a threshold of 0.5. Precision and recall are both 2/3.
+[example.csv](example.csv) contains **six synthetic rows** for testing the scorer. At 0.5, it gives two true positives, two true negatives, one false positive and one false negative. Precision and recall both equal 2/3. Running the example does not retrain the models.
 
-## How to evaluate the real model
+## Design for an independent test
 
-1. Keep the original test stars separate. Fit the scaler on training observations only. Apply SMOTE only to training samples. The class dashboard also resampled test examples, so its matrix cannot establish real-world precision.
-2. Choose a threshold on a separate validation split. Freeze the scaler, model and threshold before scoring test data. Keep observations of the same star in one split.
-3. Export one row per test star with a unique star_id, binary label (1 for a candidate, 0 otherwise) and score from 0 to 1. Convert the original 1/2 labels to 0/1 once.
-4. Run `python evaluate.py predictions.csv --threshold 0.5` using the chosen threshold. Compare KNN and CNN on identical stars. Report counts alongside recall, precision and F1. For a small number of candidates, each miss can substantially change recall.
+1. Split by star before preprocessing. Fit the scaler and apply SMOTE on training data only. Keep the original class distribution in validation and test data.
+2. Choose the epoch and threshold on validation data. Freeze the model and evaluate both approaches on the same untouched test stars.
+3. Export a CSV with columns `star_id,label,score`. Use one unique ID per star, binary labels (1 for a candidate, 0 otherwise) and scores from 0 to 1.
+4. Run `python evaluate.py predictions.csv --threshold 0.5` with the chosen threshold. The scorer counts ties as positive. The original CNN notebook used a strict greater-than comparison.
 
-The tool checks rows and computes metrics. It cannot verify how predictions were generated. A positive classification is a candidate for follow-up, not confirmation of a planet.
-
-## Plotting note
-
-The course pipeline computes Fourier magnitudes before smoothing and scaling. Plot the original flux against observation time to inspect a transit. Plot Fourier features against frequency bins separately.
+For visual inspection, plot raw flux against observation time. The course pipeline also computes Fourier magnitudes, which belong on a frequency axis.
