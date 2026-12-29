@@ -1,40 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="407" viewBox="0 0 960 407" font-family="Arial, sans-serif"><title>Confusion matrices for 570 light curves</title><rect width="100%" height="100%" fill="#0c1829"/><text x="240" y="43" font-size="29" fill="#f4f7ff" text-anchor="middle" font-weight="700">KNN</text>
-<text x="300" y="82" font-size="16" fill="#b8c9dc" text-anchor="middle" font-weight="400">PREDICTED</text>
-<text x="220" y="111" font-size="19" fill="#b8c9dc" text-anchor="middle" font-weight="400">Negative</text>
-<text x="74" y="181" font-size="19" fill="#b8c9dc" text-anchor="middle" font-weight="400">Negative</text>
-<text x="380" y="111" font-size="19" fill="#b8c9dc" text-anchor="middle" font-weight="400">Positive</text>
-<text x="74" y="287" font-size="19" fill="#b8c9dc" text-anchor="middle" font-weight="400">Positive</text>
-<text x="74" y="140" font-size="16" fill="#b8c9dc" text-anchor="middle" font-weight="400">ACTUAL</text>
-<rect x="143" y="125" width="154" height="100" rx="8" fill="#123e43"/>
-<text x="220" y="172" font-size="36" fill="#5eead4" text-anchor="middle" font-weight="700">565</text>
-<text x="220" y="204" font-size="17" fill="#f4f7ff" text-anchor="middle" font-weight="400">True negative</text>
-<rect x="303" y="125" width="154" height="100" rx="8" fill="#392b29"/>
-<text x="380" y="172" font-size="36" fill="#ffbd78" text-anchor="middle" font-weight="700">0</text>
-<text x="380" y="204" font-size="17" fill="#f4f7ff" text-anchor="middle" font-weight="400">False alarm</text>
-<rect x="143" y="231" width="154" height="100" rx="8" fill="#392b29"/>
-<text x="220" y="278" font-size="36" fill="#ffbd78" text-anchor="middle" font-weight="700">5</text>
-<text x="220" y="310" font-size="17" fill="#f4f7ff" text-anchor="middle" font-weight="400">Missed</text>
-<rect x="303" y="231" width="154" height="100" rx="8" fill="#123e43"/>
-<text x="380" y="278" font-size="36" fill="#5eead4" text-anchor="middle" font-weight="700">0</text>
-<text x="380" y="310" font-size="17" fill="#f4f7ff" text-anchor="middle" font-weight="400">Detected</text>
-<text x="240" y="380" font-size="22" fill="#f4f7ff" text-anchor="middle" font-weight="400">0 of 5 candidates detected</text>
-<text x="720" y="43" font-size="29" fill="#f4f7ff" text-anchor="middle" font-weight="700">CNN</text>
-<text x="780" y="82" font-size="16" fill="#b8c9dc" text-anchor="middle" font-weight="400">PREDICTED</text>
-<text x="700" y="111" font-size="19" fill="#b8c9dc" text-anchor="middle" font-weight="400">Negative</text>
-<text x="554" y="181" font-size="19" fill="#b8c9dc" text-anchor="middle" font-weight="400">Negative</text>
-<text x="860" y="111" font-size="19" fill="#b8c9dc" text-anchor="middle" font-weight="400">Positive</text>
-<text x="554" y="287" font-size="19" fill="#b8c9dc" text-anchor="middle" font-weight="400">Positive</text>
-<text x="554" y="140" font-size="16" fill="#b8c9dc" text-anchor="middle" font-weight="400">ACTUAL</text>
-<rect x="623" y="125" width="154" height="100" rx="8" fill="#123e43"/>
-<text x="700" y="172" font-size="36" fill="#5eead4" text-anchor="middle" font-weight="700">563</text>
-<text x="700" y="204" font-size="17" fill="#f4f7ff" text-anchor="middle" font-weight="400">True negative</text>
-<rect x="783" y="125" width="154" height="100" rx="8" fill="#392b29"/>
-<text x="860" y="172" font-size="36" fill="#ffbd78" text-anchor="middle" font-weight="700">2</text>
-<text x="860" y="204" font-size="17" fill="#f4f7ff" text-anchor="middle" font-weight="400">False alarm</text>
-<rect x="623" y="231" width="154" height="100" rx="8" fill="#392b29"/>
-<text x="700" y="278" font-size="36" fill="#ffbd78" text-anchor="middle" font-weight="700">1</text>
-<text x="700" y="310" font-size="17" fill="#f4f7ff" text-anchor="middle" font-weight="400">Missed</text>
-<rect x="783" y="231" width="154" height="100" rx="8" fill="#123e43"/>
-<text x="860" y="278" font-size="36" fill="#5eead4" text-anchor="middle" font-weight="700">4</text>
-<text x="860" y="310" font-size="17" fill="#f4f7ff" text-anchor="middle" font-weight="400">Detected</text>
-<text x="720" y="380" font-size="22" fill="#f4f7ff" text-anchor="middle" font-weight="400">4 of 5 candidates detected</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="407" viewBox="0 0 960 407" font-family="Arial, sans-serif"><title>Confusion matrices for 570 light curves</title><rect width="100%" height="100%" fill="#ffffff"/><text x="240" y="43" font-size="29" fill="#000000" text-anchor="middle" font-weight="700">KNN</text>
+<text x="300" y="82" font-size="16" fill="#000000" text-anchor="middle" font-weight="400">PREDICTED</text>
+<text x="220" y="111" font-size="19" fill="#000000" text-anchor="middle" font-weight="400">Negative</text>
+<text x="74" y="181" font-size="19" fill="#000000" text-anchor="middle" font-weight="400">Negative</text>
+<text x="380" y="111" font-size="19" fill="#000000" text-anchor="middle" font-weight="400">Positive</text>
+<text x="74" y="287" font-size="19" fill="#000000" text-anchor="middle" font-weight="400">Positive</text>
+<text x="74" y="140" font-size="16" fill="#000000" text-anchor="middle" font-weight="400">ACTUAL</text>
+<rect x="140" y="125" width="160" height="106" fill="none" stroke="black"/>
+<text x="220" y="172" font-size="36" fill="#1455A0" text-anchor="middle" font-weight="700">565</text>
+<text x="220" y="204" font-size="17" fill="#000000" text-anchor="middle" font-weight="400">True negative</text>
+<rect x="300" y="125" width="160" height="106" fill="none" stroke="black"/>
+<text x="380" y="172" font-size="36" fill="#000000" text-anchor="middle" font-weight="700">0</text>
+<text x="380" y="204" font-size="17" fill="#000000" text-anchor="middle" font-weight="400">False alarm</text>
+<rect x="140" y="231" width="160" height="106" fill="none" stroke="black"/>
+<text x="220" y="278" font-size="36" fill="#B22222" text-anchor="middle" font-weight="700">5</text>
+<text x="220" y="310" font-size="17" fill="#000000" text-anchor="middle" font-weight="400">Missed</text>
+<rect x="300" y="231" width="160" height="106" fill="none" stroke="black"/>
+<text x="380" y="278" font-size="36" fill="#000000" text-anchor="middle" font-weight="700">0</text>
+<text x="380" y="310" font-size="17" fill="#000000" text-anchor="middle" font-weight="400">Detected</text>
+<text x="240" y="380" font-size="22" fill="#000000" text-anchor="middle" font-weight="400">0 of 5 candidates detected</text>
+<text x="720" y="43" font-size="29" fill="#000000" text-anchor="middle" font-weight="700">CNN</text>
+<text x="780" y="82" font-size="16" fill="#000000" text-anchor="middle" font-weight="400">PREDICTED</text>
+<text x="700" y="111" font-size="19" fill="#000000" text-anchor="middle" font-weight="400">Negative</text>
+<text x="554" y="181" font-size="19" fill="#000000" text-anchor="middle" font-weight="400">Negative</text>
+<text x="860" y="111" font-size="19" fill="#000000" text-anchor="middle" font-weight="400">Positive</text>
+<text x="554" y="287" font-size="19" fill="#000000" text-anchor="middle" font-weight="400">Positive</text>
+<text x="554" y="140" font-size="16" fill="#000000" text-anchor="middle" font-weight="400">ACTUAL</text>
+<rect x="620" y="125" width="160" height="106" fill="none" stroke="black"/>
+<text x="700" y="172" font-size="36" fill="#1455A0" text-anchor="middle" font-weight="700">563</text>
+<text x="700" y="204" font-size="17" fill="#000000" text-anchor="middle" font-weight="400">True negative</text>
+<rect x="780" y="125" width="160" height="106" fill="none" stroke="black"/>
+<text x="860" y="172" font-size="36" fill="#B22222" text-anchor="middle" font-weight="700">2</text>
+<text x="860" y="204" font-size="17" fill="#000000" text-anchor="middle" font-weight="400">False alarm</text>
+<rect x="620" y="231" width="160" height="106" fill="none" stroke="black"/>
+<text x="700" y="278" font-size="36" fill="#B22222" text-anchor="middle" font-weight="700">1</text>
+<text x="700" y="310" font-size="17" fill="#000000" text-anchor="middle" font-weight="400">Missed</text>
+<rect x="780" y="231" width="160" height="106" fill="none" stroke="black"/>
+<text x="860" y="278" font-size="36" fill="#1455A0" text-anchor="middle" font-weight="700">4</text>
+<text x="860" y="310" font-size="17" fill="#000000" text-anchor="middle" font-weight="400">Detected</text>
+<text x="720" y="380" font-size="22" fill="#000000" text-anchor="middle" font-weight="400">4 of 5 candidates detected</text></svg>
